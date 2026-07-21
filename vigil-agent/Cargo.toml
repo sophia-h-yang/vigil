@@ -1,0 +1,25 @@
+[package]
+name = "vigil-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "VIGIL agent: runs on the robot, calls home to the control plane, detects anomalies, and executes brokered operator commands."
+
+[[bin]]
+name = "vigil-agent"
+path = "src/main.rs"
+
+[features]
+# OFF by default. The mock analyzer is the always-working path so the demo
+# builds and runs on any machine (no camera, no ML). Turning this on would pull
+# in real camera capture (`fswebcam`) and an on-device ONNX detector via
+# `tract`; those integration points are stubbed behind this flag.
+camera = []
+
+[dependencies]
+vigil-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+anyhow.workspace = true
